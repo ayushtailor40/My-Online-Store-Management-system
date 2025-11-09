@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ product.name }}</h2>
+  <p>{{ product.description }}</p>
+  <p>Price: ₹{{ '%.2f'|format(product.price) }}</p>
+  <p>Stock: {{ product.stock }}</p>
+
+  <form action="{{ url_for('checkout') }}" method="get">
+    <input type="hidden" name="product_id" value="{{ product.product_id }}">
+    Quantity: <input name="qty" type="number" min="1" value="1">
+    <button type="submit">Buy Now</button>
+  </form>
+{% endblock %}

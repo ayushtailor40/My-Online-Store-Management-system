@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>📦 All Orders</h2>
+  {% if orders %}
+    <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%;">
+      <tr style="background:#007bff; color:white;">
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Email</th>
+        <th>City</th>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+      {% for o in orders %}
+      <tr>
+        <td>{{ o.order_id }}</td>
+        <td>{{ o.customer_name }}</td>
+        <td>{{ o.email }}</td>
+        <td>{{ o.city }}</td>
+        <td>{{ o.product_name }}</td>
+        <td>{{ o.quantity }}</td>
+        <td>₹{{ o.unit_price }}</td>
+        <td>₹{{ o.total_amount }}</td>
+        <td>{{ o.status }}</td>
+        <td>
+          {% if o.status != 'delivered' %}
+            <a href="{{ url_for('mark_delivered', order_id=o.order_id) }}" 
+               style="color:green; text-decoration:none; font-weight:bold;">✅ Deliver</a>
+          {% endif %}
+          |
+          <a href="{{ url_for('delete_order', order_id=o.order_id) }}" 
+             style="color:red; text-decoration:none; font-weight:bold;">🗑️ Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No orders placed yet.</p>
+  {% endif %}
+{% endblock %}
